@@ -4,14 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Letter for You ♡</title>
+<title>Happy New Year, Cheska ♡</title>
 
 <style>
 :root {
-    --pink: #f7b7c9;
+    --pink: #f5b7ca;
+    --rose: #bd7898;
     --lavender: #d8c5f2;
-    --cream: #fff5e9;
-    --gold: #e9c477;
+    --gold: #d8b36a;
+    --cream: #fffaf2;
+    --navy: #37304c;
 }
 
 * {
@@ -26,9 +28,22 @@ html, body {
 
 body {
     min-height: 100vh;
-    background: #fffaf7;
-    transition: background 1.5s ease;
     overflow-x: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, #fff0f5 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #eee4fa 0, transparent 40%),
+        #fffaf7;
+    transition: background 2s ease;
+}
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 50% 0%, #f7dce655, transparent 45%),
+        radial-gradient(circle at 0% 100%, #e6d6f655, transparent 40%);
 }
 
 .stage {
@@ -39,6 +54,15 @@ body {
     flex-direction: column;
     position: relative;
     padding: 25px;
+    z-index: 2;
+}
+
+.top-decoration {
+    color: #c5a16a;
+    font-size: 13px;
+    letter-spacing: 7px;
+    margin-bottom: 30px;
+    animation: softGlow 3s infinite;
 }
 
 #click-text {
@@ -52,15 +76,19 @@ body {
 
 .subtitle {
     color: #aa849b;
-    font-size: 16px;
+    font-size: 14px;
     margin-top: -45px;
     margin-bottom: 65px;
     text-align: center;
-    letter-spacing: 1px;
+    letter-spacing: 3px;
 }
 
 @keyframes blink {
     50% { opacity: .45; }
+}
+
+@keyframes softGlow {
+    50% { opacity: .5; }
 }
 
 .heart {
@@ -71,7 +99,7 @@ body {
     transform: rotate(-45deg);
     animation: beat 1s infinite;
     cursor: pointer;
-    box-shadow: 0 5px 20px #e77e9f55;
+    box-shadow: 0 5px 25px #e77e9f66;
     z-index: 5;
 }
 
@@ -104,7 +132,20 @@ body {
     }
 }
 
-/* Fireworks */
+#night-overlay {
+    position: fixed;
+    inset: 0;
+    background: #171323;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 15;
+    transition: opacity 1.8s ease;
+}
+
+#night-overlay.active {
+    opacity: 1;
+}
+
 #fireworks {
     position: fixed;
     inset: 0;
@@ -113,35 +154,40 @@ body {
     pointer-events: none;
     z-index: 20;
     opacity: 0;
-    transition: opacity 1.5s ease;
+    transition: opacity 1.8s ease;
 }
 
 #fireworks.active {
     opacity: 1;
 }
 
-/* Letter */
 .letter {
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -47%) scale(.98);
+    transform: translate(-50%, -47%) scale(.97);
     width: min(850px, 92%);
     max-height: 85vh;
     opacity: 0;
     visibility: hidden;
     overflow-y: auto;
-    background: #fffdfb;
-    padding: 35px 42px;
-    border-radius: 15px;
-    box-shadow: 0 10px 40px #55334a30;
+    background: linear-gradient(145deg, #fffefa, #fffaf8);
+    padding: 42px 48px;
+    border-radius: 18px;
+    border: 1px solid #e8d5c5;
+    box-shadow:
+        0 15px 45px #55334a20,
+        0 0 35px #e8b9d455,
+        inset 0 0 25px #fff4e8;
     z-index: 30;
     transition:
-        opacity 1.5s ease,
-        transform 1.5s ease,
-        visibility 1.5s;
-    line-height: 1.8;
+        opacity 2s ease,
+        transform 2s ease,
+        visibility 2s;
+    line-height: 1.9;
     color: #51434b;
+    scrollbar-width: thin;
+    scrollbar-color: #dfbfd0 transparent;
 }
 
 .letter.show {
@@ -150,12 +196,44 @@ body {
     transform: translate(-50%, -50%) scale(1);
 }
 
-.letter .year {
-    color: #c18a9e;
-    font-size: 13px;
+.letter-top {
     text-align: center;
-    letter-spacing: 4px;
-    margin-bottom: 12px;
+    color: #c5a16a;
+    font-size: 16px;
+    letter-spacing: 8px;
+    margin-bottom: 18px;
+}
+
+.letter .year {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    background: linear-gradient(
+        90deg,
+        #b9829b,
+        #d8b36a,
+        #bd7898,
+        #d8b36a
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: yearShimmer 5s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes yearShimmer {
+    to { background-position: 200% center; }
+}
+
+.letter-divider {
+    text-align: center;
+    color: #d3b27a;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin: 15px 0 25px;
 }
 
 .letter h2 {
@@ -163,30 +241,80 @@ body {
     font-size: 30px;
     color: #a65e7d;
     margin: 0 0 25px;
+    font-weight: normal;
 }
 
 .letter p {
     white-space: pre-wrap;
     text-indent: 1.2em;
-    font-size: 17px;
+    font-size: 16px;
     margin: 15px 0;
+    line-height: 2;
 }
 
 .letter .signature {
     text-align: right;
     font-weight: bold;
     color: #a65e7d;
-    margin-top: 25px;
+    margin-top: 30px;
     line-height: 1.8;
 }
 
-/* Falling decorations */
+.signature-decoration {
+    text-align: right;
+    color: #d0ad70;
+    letter-spacing: 5px;
+    margin-top: 20px;
+}
+
+.twinkle {
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    color: #d6b4d9;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .12;
+        transform: scale(.7) rotate(0deg);
+    }
+    50% {
+        opacity: .8;
+        transform: scale(1.2) rotate(25deg);
+    }
+}
+
+.gold-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    color: #d9b66e;
+    opacity: 0;
+    animation: sparkleFloat 7s ease-in-out forwards;
+}
+
+@keyframes sparkleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(.5) rotate(0deg);
+    }
+    30% { opacity: .65; }
+    70% { opacity: .45; }
+    100% {
+        opacity: 0;
+        transform: translateY(-70px) scale(1.1) rotate(90deg);
+    }
+}
+
 .falling {
     position: fixed;
     top: -40px;
     pointer-events: none;
     user-select: none;
-    z-index: 2;
+    z-index: 1;
     animation: fall linear forwards;
 }
 
@@ -204,10 +332,11 @@ body {
 
     .subtitle {
         margin-bottom: 45px;
+        font-size: 12px;
     }
 
     .letter {
-        padding: 25px 22px;
+        padding: 28px 23px;
         width: 94%;
         max-height: 88vh;
     }
@@ -217,7 +346,16 @@ body {
     }
 
     .letter p {
-        font-size: 15px;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .letter .year {
+        font-size: 11px;
+    }
+
+    .letter-top {
+        font-size: 13px;
     }
 }
 
@@ -232,19 +370,42 @@ body {
 
 <body>
 
+<div class="background-glow"></div>
+
 <canvas id="fireworks"></canvas>
+<div id="night-overlay"></div>
 
 <div class="stage">
-    <div id="click-text">A little something for you...</div>
-    <div class="subtitle">✦ a new year letter ✦</div>
+
+    <div class="top-decoration">✧ · ✦ · ✧</div>
+
+    <div id="click-text">
+        A little something for you...
+    </div>
+
+    <div class="subtitle">
+        ✦ HAPPY NEW YEAR 2027 ✦
+    </div>
+
     <div class="heart" id="mainHeart"></div>
+
 </div>
 
 <article class="letter" id="letter">
 
-    <div class="year">TWENTY TWENTY-SEVEN ✦</div>
+    <div class="letter-top">
+        ✧ · ✦ · ✧
+    </div>
 
-    <h2>My Dearest, Cheska,</h2>
+    <div class="year">
+        TWENTY TWENTY-SEVEN
+    </div>
+
+    <div class="letter-divider">
+        ─────── ✦ ───────
+    </div>
+
+    <h2>My Dearest, Cheska</h2>
 
     <p>Happy New year! Kamusta ka na? I hope all is well for you, bff ko :). I hope Qatar and the people there are loving you the way I do and the way I know you deserve. This year in particular, aminado ako na bilang lang lahat ng interactions natin; pero sana alam mo na hindi 'yun rason para isipin mo na I love you any less. Sana alam mo na parte ka pa din ng ordinary living ko because I still do miss you every day. It's been years since we've been living with this distance and yet, it still hasn't gotten easier to bear na wala ka na dito. 
 
@@ -256,11 +417,21 @@ Pero I know that it can't kaya I'll always remind you that distance will never c
 
 Mahal na mahal kita, Cheska. I wish only the best for you this coming 2027. I am happy for you and proud of where you're going. Good luck, always!! Mag-iingat ka palagi and tatandaan mo na pwede ka maging mahina sa'kin. I am one call away. 
 
-Until our next meeting! See you when I do :) </p>
+Until our next meeting! See you when I do :) 
+
+</p>
+
+    <div class="letter-divider">
+        ─────── ✧ ───────
+    </div>
 
     <div class="signature">
         Always and Forever,<br>
         Your Athena ♡
+    </div>
+
+    <div class="signature-decoration">
+        ✦ · ✧ · ✦
     </div>
 
 </article>
@@ -270,9 +441,9 @@ const mainHeart = document.getElementById("mainHeart");
 const clickText = document.getElementById("click-text");
 const subtitle = document.querySelector(".subtitle");
 const letter = document.getElementById("letter");
+const nightOverlay = document.getElementById("night-overlay");
 
 let opened = false;
-let fallingInterval = null;
 
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
@@ -288,7 +459,8 @@ const colors = [
     "#c7b5ed",
     "#e9c477",
     "#f3b6a9",
-    "#ffffff"
+    "#ffffff",
+    "#f8dca5"
 ];
 
 function resizeCanvas() {
@@ -346,6 +518,7 @@ function animateFireworks() {
 
         ctx.globalAlpha = particle.alpha;
         ctx.beginPath();
+
         ctx.arc(
             particle.x,
             particle.y,
@@ -369,35 +542,36 @@ function animateFireworks() {
 }
 
 function startFireworks() {
-    fireworksActive = true;
-    canvas.classList.add("active");
+    nightOverlay.classList.add("active");
 
-    animateFireworks();
-    createFirework();
+    setTimeout(() => {
+        fireworksActive = true;
+        canvas.classList.add("active");
 
-    fireworkTimer = setInterval(createFirework, 450);
+        animateFireworks();
+        createFirework();
 
-    // Begin both transitions at exactly the same time.
+        fireworkTimer = setInterval(createFirework, 450);
+    }, 700);
+
     setTimeout(() => {
         clearInterval(fireworkTimer);
 
-        // Fireworks gradually fade out.
         canvas.classList.remove("active");
 
-        // Letter gradually fades in.
         revealLetter();
 
-        // Keep the remaining fireworks particles animating
-        // while the canvas fades away.
+        nightOverlay.classList.remove("active");
+
         setTimeout(() => {
             fireworksActive = false;
             cancelAnimationFrame(animationFrame);
 
             particles = [];
             ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        }, 1500);
+        }, 1800);
 
-    }, 3000);
+    }, 4000);
 }
 
 function revealLetter() {
@@ -406,14 +580,7 @@ function revealLetter() {
 
     letter.classList.add("show");
 
-    if (!fallingInterval) {
-        fallingInterval = setInterval(createDecoration, 350);
-    }
-
-    setTimeout(() => {
-        clearInterval(fallingInterval);
-        fallingInterval = null;
-    }, 20000);
+    startReadingEffects();
 }
 
 mainHeart.addEventListener("click", () => {
@@ -424,11 +591,54 @@ mainHeart.addEventListener("click", () => {
     clickText.style.display = "none";
     subtitle.style.display = "none";
     mainHeart.style.display = "none";
+    document.querySelector(".top-decoration").style.display = "none";
 
     startFireworks();
 });
 
-// Falling hearts and sparkles
+const twinkleSymbols = ["✦", "✧", "⋆", "·"];
+
+function createTwinkle() {
+    const star = document.createElement("div");
+
+    star.className = "twinkle";
+
+    star.textContent =
+        twinkleSymbols[
+            Math.floor(Math.random() * twinkleSymbols.length)
+        ];
+
+    const size = Math.random() * 13 + 9;
+    const leftSide = Math.random() < .5;
+
+    star.style.left = leftSide
+        ? Math.random() * 12 + "%"
+        : 88 + Math.random() * 10 + "%";
+
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = size + "px";
+    star.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 5000);
+}
+
+function createGoldSparkle() {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "gold-sparkle";
+    sparkle.textContent = "✧";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.fontSize = Math.random() * 12 + 10 + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 7000);
+}
+
 const decorations = ["♡", "✦", "✧", "☆", "♥", "⋆"];
 
 const decorationColors = [
@@ -444,10 +654,11 @@ function createDecoration() {
     const el = document.createElement("div");
 
     el.className = "falling";
+
     el.textContent =
         decorations[Math.floor(Math.random() * decorations.length)];
 
-    const size = Math.random() * 20 + 12;
+    const size = Math.random() * 15 + 10;
 
     el.style.fontSize = size + "px";
     el.style.left = Math.random() * window.innerWidth + "px";
@@ -457,7 +668,7 @@ function createDecoration() {
             Math.floor(Math.random() * decorationColors.length)
         ];
 
-    const duration = Math.random() * 4 + 4;
+    const duration = Math.random() * 4 + 5;
 
     el.style.animationDuration = duration + "s";
 
@@ -465,7 +676,20 @@ function createDecoration() {
 
     setTimeout(() => el.remove(), duration * 1000);
 }
+
+let readingIntervals = [];
+
+function startReadingEffects() {
+    for (let i = 0; i < 12; i++) {
+        setTimeout(createTwinkle, i * 250);
+    }
+
+    readingIntervals.push(setInterval(createTwinkle, 1400));
+    readingIntervals.push(setInterval(createGoldSparkle, 2200));
+    readingIntervals.push(setInterval(createDecoration, 1200));
+}
 </script>
 
 </body>
 </html>
+
