@@ -1,1 +1,461 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for You ♡</title>
+
+<style>
+:root {
+    --pink: #f7b7c9;
+    --lavender: #d8c5f2;
+    --cream: #fff5e9;
+    --gold: #e9c477;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Georgia, serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #fffaf7;
+    transition: background 1.5s ease;
+    overflow-x: hidden;
+}
+
+.stage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    padding: 25px;
+}
+
+#click-text {
+    color: #9b5276;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 65px;
+    animation: blink 1.8s infinite;
+}
+
+.subtitle {
+    color: #aa849b;
+    font-size: 16px;
+    margin-top: -45px;
+    margin-bottom: 65px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+@keyframes blink {
+    50% { opacity: .45; }
+}
+
+.heart {
+    width: 100px;
+    height: 100px;
+    background: #e77e9f;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: beat 1s infinite;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #e77e9f55;
+    z-index: 5;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    width: 100px;
+    height: 100px;
+    background: #e77e9f;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before {
+    top: -50px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 50px;
+}
+
+@keyframes beat {
+    0%, 100% {
+        transform: scale(1) rotate(-45deg);
+    }
+    50% {
+        transform: scale(1.15) rotate(-45deg);
+    }
+}
+
+/* Fireworks */
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+#fireworks.active {
+    opacity: 1;
+}
+
+/* Letter */
+.letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -47%) scale(.98);
+    width: min(850px, 92%);
+    max-height: 85vh;
+    opacity: 0;
+    visibility: hidden;
+    overflow-y: auto;
+    background: #fffdfb;
+    padding: 35px 42px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px #55334a30;
+    z-index: 30;
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease,
+        visibility 1.5s;
+    line-height: 1.8;
+    color: #51434b;
+}
+
+.letter.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.letter .year {
+    color: #c18a9e;
+    font-size: 13px;
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.letter h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #a65e7d;
+    margin: 0 0 25px;
+}
+
+.letter p {
+    white-space: pre-wrap;
+    text-indent: 1.2em;
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.letter .signature {
+    text-align: right;
+    font-weight: bold;
+    color: #a65e7d;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+/* Falling decorations */
+.falling {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 520px) {
+    #click-text {
+        margin-bottom: 45px;
+    }
+
+    .subtitle {
+        margin-bottom: 45px;
+    }
+
+    .letter {
+        padding: 25px 22px;
+        width: 94%;
+        max-height: 88vh;
+    }
+
+    .letter h2 {
+        font-size: 24px;
+    }
+
+    .letter p {
+        font-size: 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="stage">
+    <div id="click-text">A little something for you...</div>
+    <div class="subtitle">✦ a new year letter ✦</div>
+    <div class="heart" id="mainHeart"></div>
+</div>
+
+<article class="letter" id="letter">
+
+    <div class="year">TWENTY TWENTY-SEVEN ✦</div>
+
+    <h2>My Dearest, Yanna,</h2>
+
+    <p>Happy New year!  </p>
+
+    <div class="signature">
+        Always and Forever,<br>
+        Your Athena ♡
+    </div>
+
+</article>
+
+<script>
+const mainHeart = document.getElementById("mainHeart");
+const clickText = document.getElementById("click-text");
+const subtitle = document.querySelector(".subtitle");
+const letter = document.getElementById("letter");
+
+let opened = false;
+let fallingInterval = null;
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworksActive = false;
+let animationFrame;
+let fireworkTimer;
+
+const colors = [
+    "#e77e9f",
+    "#d8a9c8",
+    "#c7b5ed",
+    "#e9c477",
+    "#f3b6a9",
+    "#ffffff"
+];
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function createFirework() {
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * (window.innerHeight * .55)
+        + window.innerHeight * .08;
+
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const count = 75;
+
+    for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = Math.random() * 4 + 1.5;
+
+        particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            radius: Math.random() * 2.5 + 1,
+            color,
+            gravity: .035
+        });
+    }
+}
+
+function animateFireworks() {
+    if (!fireworksActive) return;
+
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    particles = particles.filter(particle => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vy += particle.gravity;
+        particle.vx *= .985;
+        particle.vy *= .985;
+        particle.alpha -= .012;
+
+        if (particle.alpha <= 0) return false;
+
+        ctx.globalAlpha = particle.alpha;
+        ctx.beginPath();
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = particle.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = particle.color;
+        ctx.fill();
+
+        return true;
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    animationFrame = requestAnimationFrame(animateFireworks);
+}
+
+function startFireworks() {
+    fireworksActive = true;
+    canvas.classList.add("active");
+
+    animateFireworks();
+    createFirework();
+
+    fireworkTimer = setInterval(createFirework, 450);
+
+    // Begin both transitions at exactly the same time.
+    setTimeout(() => {
+        clearInterval(fireworkTimer);
+
+        // Fireworks gradually fade out.
+        canvas.classList.remove("active");
+
+        // Letter gradually fades in.
+        revealLetter();
+
+        // Keep the remaining fireworks particles animating
+        // while the canvas fades away.
+        setTimeout(() => {
+            fireworksActive = false;
+            cancelAnimationFrame(animationFrame);
+
+            particles = [];
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }, 1500);
+
+    }, 3000);
+}
+
+function revealLetter() {
+    document.body.style.background =
+        "linear-gradient(135deg, #fce1e8, #e8dcf8, #fff0d9)";
+
+    letter.classList.add("show");
+
+    if (!fallingInterval) {
+        fallingInterval = setInterval(createDecoration, 350);
+    }
+
+    setTimeout(() => {
+        clearInterval(fallingInterval);
+        fallingInterval = null;
+    }, 20000);
+}
+
+mainHeart.addEventListener("click", () => {
+    if (opened) return;
+
+    opened = true;
+
+    clickText.style.display = "none";
+    subtitle.style.display = "none";
+    mainHeart.style.display = "none";
+
+    startFireworks();
+});
+
+// Falling hearts and sparkles
+const decorations = ["♡", "✦", "✧", "☆", "♥", "⋆"];
+
+const decorationColors = [
+    "#e77e9f",
+    "#d8a9c8",
+    "#c7b5ed",
+    "#e9c477",
+    "#f3b6a9",
+    "#ffffff"
+];
+
+function createDecoration() {
+    const el = document.createElement("div");
+
+    el.className = "falling";
+    el.textContent =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+    const size = Math.random() * 20 + 12;
+
+    el.style.fontSize = size + "px";
+    el.style.left = Math.random() * window.innerWidth + "px";
+
+    el.style.color =
+        decorationColors[
+            Math.floor(Math.random() * decorationColors.length)
+        ];
+
+    const duration = Math.random() * 4 + 4;
+
+    el.style.animationDuration = duration + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), duration * 1000);
+}
+</script>
+
+</body>
+</html>
